@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Köpek Dostları</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            color: #333;
+        }
+        .form-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 400px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .list-container {
+            width: 100%;
+            max-width: 400px;
+        }
+        .dog-card {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 10px;
+            border-left: 5px solid #28a745;
+        }
+        .dog-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            margin-top: 10px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🐾 Köpek Dostları</h1>
+
+    <div class="form-container">
+        <div class="form-group">
+            <label for="kopekAdi">Köpek İsmi:</label>
+            <input type="text" id="kopekAdi" placeholder="Köpeğin adını yazın...">
+        </div>
+        <div class="form-group">
+            <label for="seninAdin">Sorumlusu (Senin Adın):</label>
+            <input type="text" id="seninAdin" placeholder="Adınızı yazın...">
+        </div>
+        <div class="form-group">
+            <label for="kopekFoto">Fotoğraf Seç:</label>
+            <input type="file" id="kopekFoto" accept="image/*">
+        </div>
+        <button onclick="kopekEkle()">Köpek Ekle</button>
+    </div>
+
+    <div class="list-container" id="kopekListesi">
+        <p style="text-align: center; color: #666;">Henüz eklenen köpek yok</p>
+    </div>
+
+    <script>
+        function kopekEkle() {
+            let kopekAdin = document.getElementById('kopekAdi').value;
+            let seninAdin = document.getElementById('seninAdin').value;
+            let fotoInput = document.getElementById('kopekFoto');
+
+            if (kopekAdin === "" || seninAdin === "") {
+                alert("Lütfen köpek ismini ve kendi adınızı doldurun!");
+                return;
+            }
+
+            let liste = document.getElementById('kopekListesi');
+
+            // Eğer ilk köpek ekleniyorsa varsayılan yazıyı temizle
+            if (liste.innerHTML.includes("Henüz eklenen köpek yok")) {
+                liste.innerHTML = "";
+            }
+
+            // Yeni köpek kartı oluşturma
+            let yeniKart;
+            yeniKart = `
+                <div class="dog-card">
+                    <strong>🐶 ${kopekAdin}</strong> <br>
+                    <small>Sorumlusu: ${seninAdin}</small> <br>
+                    <span style="color: green;">+10 Mama Puanı Kazandın!</span>
+            `;
+
+            // Eğer fotoğraf seçildiyse kartın içine ekle
+            if (fotoInput.files && fotoInput.files[0]) {
+                let reader = new FileReader();
+                reader.onload = function(e) {
+                    yeniKart += `<img src="${e.target.result}" alt="${kopekAdin}"></div>`;
+                    liste.innerHTML = yeniKart + liste.innerHTML;
+                };
+                reader.readAsDataURL(fotoInput.files[0]);
+            } else {
+                yeniKart += `</div>`;
+                liste.innerHTML = yeniKart + liste.innerHTML;
+            }
+
+            // Formu temizle
+            document.getElementById('kopekAdi').value = "";
+            document.getElementById('seninAdin').value = "";
+            fotoInput.value = "";
+        }
+    </script>
+
+</body>
+</html>
